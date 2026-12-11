@@ -1,7 +1,7 @@
 # @nativescript/unit-test-runner
 
 Run [Vitest](https://vitest.dev) unit **and UI** tests inside real NativeScript
-runtimes on Android, iOS, and visionOS.
+runtimes on Android, iOS, tvOS, and visionOS.
 
 Vitest stays on your machine as the orchestrator — configuration, CLI,
 reporters, `--ui`, coverage, and editor integrations all work as usual — while
@@ -15,7 +15,7 @@ full access to native APIs and the NativeScript UI layer.
 
 ```bash
 ns test init --framework vitest
-ns test ios       # or: ns test android / ns test visionos
+ns test ios       # or: ns test android / ns test tvos / ns test visionos
 ```
 
 Or run Vitest directly (what editor extensions and CI use):
@@ -48,7 +48,7 @@ import { nativeScript } from '@nativescript/unit-test-runner';
 export default defineConfig({
   plugins: [
     nativeScript({
-      platform: process.env.NS_PLATFORM || 'ios', // 'android' | 'ios' | 'visionos'
+      platform: process.env.NS_PLATFORM || 'ios', // 'android' | 'ios' | 'tvos' | 'visionos'
       device: process.env.NS_DEVICE || undefined,
       // workers: 2,          // extra Worker runtimes for non-UI specs
       // mainThread: false,   // disable the UI-capable slot (workers only)
@@ -113,14 +113,22 @@ test: {
 
 | Target | Transport |
 | --- | --- |
-| iOS / visionOS simulator | host loopback (`127.0.0.1`) |
+| iOS / tvOS / visionOS simulator | host loopback (`127.0.0.1`) |
 | Android emulator | `10.0.2.2` → host loopback |
 | Physical Android | USB via automatic `adb reverse` |
-| Physical iOS / Apple Vision Pro | pass a LAN-reachable `url` to the coordinator in `test.ts` |
+| Physical iOS / Apple TV / Apple Vision Pro | pass a LAN-reachable `url` to the coordinator in `test.ts` |
 
 The host server binds `127.0.0.1` by default. Test builds on Android may need
-a scoped cleartext exception for `10.0.2.2`/`127.0.0.1`; on iOS and visionOS,
-`NSAllowsLocalNetworking`.
+a scoped cleartext exception for `10.0.2.2`/`127.0.0.1`; on iOS, tvOS, and
+visionOS, `NSAllowsLocalNetworking`.
+
+The device side connects with the global `WebSocket`. For test builds the
+webpack helper adds `@valor/nativescript-websockets` (which installs that
+global) to the bundle whenever the package is installed, so `test.ts` does not
+need to import it. Apple runtimes without a global `WebSocket` fall back to a
+built-in `NSURLSessionWebSocketTask` transport, which is what tvOS uses: the
+plugin has no tvOS native library and breaks the tvOS Xcode build, so leave it
+out of tvOS projects. tvOS test builds ignore any remaining import of it.
 
 ## Support matrix
 

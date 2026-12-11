@@ -25,7 +25,8 @@ ns test init --framework vitest
 This installs `vitest`, `@vitest/runner`, and
 `@nativescript/unit-test-runner@^5` as devDependencies, plus
 `@valor/nativescript-websockets` as a regular dependency (it carries native
-code, which the CLI only integrates for regular dependencies), then scaffolds:
+code, which the CLI only integrates for regular dependencies; tvOS projects
+should not include it, see the README), then scaffolds:
 
 - `vitest.config.mts` — platform comes from `NS_PLATFORM` (set by `ns test`)
 - `app/test.ts` — the on-device entry (coordinator + spec registry + host page)
