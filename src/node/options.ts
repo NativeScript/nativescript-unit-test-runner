@@ -10,17 +10,18 @@ import { resolveNativeScriptWorkerCount } from '../threading.js';
 
 export { DEFAULT_NATIVE_SCRIPT_VITEST_PORT } from '../protocol.js';
 
-export type NativeScriptPlatform = 'android' | 'ios' | 'visionos';
+export type NativeScriptPlatform = 'android' | 'ios' | 'tvos' | 'visionos';
 
 /**
  * Canonical platform ids plus the loose spellings that reach the plugin via
- * NS_PLATFORM or the NativeScript CLI (`iOS`, `visionOS`, `vision`, ...).
+ * NS_PLATFORM or the NativeScript CLI (`iOS`, `tvOS`, `visionOS`, `vision`, ...).
  */
 export type NativeScriptPlatformInput = NativeScriptPlatform | (string & {});
 
 const NATIVE_SCRIPT_PLATFORMS: readonly NativeScriptPlatform[] = [
   'android',
   'ios',
+  'tvos',
   'visionos',
 ];
 

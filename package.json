@@ -1,7 +1,7 @@
 {
   "name": "@nativescript/unit-test-runner",
   "version": "5.0.0",
-  "description": "Run Vitest unit and UI tests inside real NativeScript runtimes on Android and iOS.",
+  "description": "Run Vitest unit and UI tests inside real NativeScript runtimes on Android, iOS, tvOS, and visionOS.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -61,7 +61,9 @@
     "unit-testing",
     "ui-testing",
     "android",
-    "ios"
+    "ios",
+    "tvos",
+    "visionos"
   ],
   "dependencies": {
     "@vitest/expect": "~4.1.10",
@@ -72,7 +74,7 @@
     "ws": "^8.18.3"
   },
   "peerDependencies": {
-    "@nativescript/core": ">=8.0.0",
+    "@nativescript/core": ">=8.0.0 || >=9.2.0-0",
     "@vitest/runner": "~4.1.0",
     "vitest": "~4.1.0"
   },
