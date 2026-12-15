@@ -101,6 +101,12 @@ export class TestBrokerViewModel extends Observable {
     }
 
     public onKarmaExecute(cfg) {
+        // karma (singleRun) and karma-nativescript-launcher both send `execute` when the device
+        // registers. Navigating again would replace the page the specs are already running on.
+        if (this.karmaRequestedRun) {
+            console.log('NSUTR: disregarding repeated execute');
+            return;
+        }
         this.karmaRequestedRun = true;
         this.config = cfg;
 
