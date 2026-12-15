@@ -1,3 +1,12 @@
+## [4.0.2](https://github.com/NativeScript/nativescript-unit-test-runner/compare/v4.0.1...v4.0.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* ignore a repeated karma execute ([#100](https://github.com/NativeScript/nativescript-unit-test-runner/issues/100)) ([c7a0e0a](https://github.com/NativeScript/nativescript-unit-test-runner/commit/c7a0e0a8c1f872da40f6f047048d1d4ae6f5a899))
+
+
+
 ## [4.0.1](https://github.com/NativeScript/nativescript-unit-test-runner/compare/v4.0.0...v4.0.1) (2025-12-03)
 
 
