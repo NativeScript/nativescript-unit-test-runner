@@ -10,12 +10,14 @@ type Handler = (...args: unknown[]) => void;
 interface FakeTask {
   url: string;
   closeCode: number;
+  maximumMessageSize: number;
   resumed: boolean;
   cancelledWith?: number;
   sent: string[];
   pendingReceive?: (message: unknown, error: unknown) => void;
   delegate: Record<string, Handler> & { socket?: unknown };
   valueForKey(key: string): unknown;
+  setValueForKey(value: unknown, key: string): void;
   resume(): void;
 }
 
@@ -80,11 +82,15 @@ function installFoundation(): void {
             const task: FakeTask = {
               url,
               closeCode: 0,
+              maximumMessageSize: 1024 * 1024,
               resumed: false,
               sent: [],
               delegate,
               valueForKey(key: string) {
                 return (this as unknown as Record<string, unknown>)[key];
+              },
+              setValueForKey(value: unknown, key: string) {
+                (this as unknown as Record<string, unknown>)[key] = value;
               },
               resume() {
                 this.resumed = true;
@@ -159,6 +165,12 @@ describe('Foundation WebSocket transport', () => {
     task.pendingReceive?.({ string: null }, null);
     task.pendingReceive?.({ string: 'two' }, null);
     expect(received).toEqual(['one', 'two']);
+  });
+
+  it('accepts messages as large as the host does', () => {
+    createFoundationWebSocket('ws://127.0.0.1:17878');
+
+    expect(tasks[0].maximumMessageSize).toBe(100 * 1024 * 1024);
   });
 
   it('reports a connection failure before closing', () => {
