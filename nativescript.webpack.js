@@ -1,6 +1,18 @@
 const { existsSync } = require('node:fs');
 const { join } = require('node:path');
 
+const WEBSOCKETS_PLUGIN = '@valor/nativescript-websockets';
+
+function resolveWebSocketsPlugin(webpack) {
+  try {
+    return require.resolve(WEBSOCKETS_PLUGIN, {
+      paths: [webpack.Utils.project.getProjectRootPath()],
+    });
+  } catch {
+    return null;
+  }
+}
+
 function getTestEntrypoint(webpack) {
   const entryDirPath = webpack.Utils.platform.getEntryDirPath();
   const testTsEntryPath = join(entryDirPath, 'test.ts');
@@ -64,6 +76,13 @@ function setupUnitTestBuild(config, env, webpack) {
   // Bare `vitest` imports in bundled specs resolve to the device-safe shim
   // (@vitest/runner + @vitest/expect); the full vitest package is Node-only.
   config.resolve.alias.set('vitest$', shimPath);
+  const isTvOS = webpack.Utils.platform.getPlatformName() === 'tvos';
+  if (isTvOS) {
+    // The plugin ships no tvOS native code; the runtime falls back to an
+    // NSURLSessionWebSocketTask transport, so a test entry that still
+    // imports it must bundle for tvOS.
+    config.resolve.alias.set(`${WEBSOCKETS_PLUGIN}$`, false);
+  }
 
   if (!env.testTsConfig && env.testTSConfig) {
     webpack.Utils.log.warn('Mapping env.testTSConfig to env.testTsConfig');
@@ -159,8 +178,13 @@ function setupUnitTestBuild(config, env, webpack) {
     .entry('bundle')
     .clear()
     .add('@nativescript/core/globals/index.js')
-    .add('@nativescript/core/bundle-entry-points')
-    .add(testEntrypointPath);
+    .add('@nativescript/core/bundle-entry-points');
+  // Installs the global WebSocket the coordinator connects with, so test
+  // entries need not import it themselves.
+  if (!isTvOS && resolveWebSocketsPlugin(webpack)) {
+    config.entry('bundle').add(WEBSOCKETS_PLUGIN);
+  }
+  config.entry('bundle').add(testEntrypointPath);
   if (webpack.Utils.platform.getPlatformName() === 'android') {
     // The static binding generator needs these modules in the bundle to
     // generate com.tns.NativeScriptActivity and its callbacks.

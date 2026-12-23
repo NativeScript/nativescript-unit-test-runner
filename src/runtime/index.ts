@@ -7,6 +7,10 @@ export type {
   NativeScriptWebSocketHandle,
   NativeScriptWorkerHandle,
 } from './coordinator.js';
+export {
+  createFoundationWebSocket,
+  isFoundationWebSocketAvailable,
+} from './foundation-websocket.js';
 export { createMainThreadWorkerHandle } from './loopback.js';
 export {
   createNativeScriptTestRegistry,

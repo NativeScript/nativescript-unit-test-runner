@@ -94,11 +94,33 @@ describe('resolveNativeScriptPluginOptions', () => {
     ]);
   });
 
+  it('targets tvOS with an ns run tvos launch command', () => {
+    const options = resolveNativeScriptPluginOptions(
+      { platform: 'tvos', device: 'Apple TV 4K' },
+      '/workspace',
+      8,
+    );
+
+    expect(options.platform).toBe('tvos');
+    expect(options.adbReverse).toBe(false);
+    expect(options.launchCommand.args).toEqual([
+      'ns',
+      'run',
+      'tvos',
+      '--no-hmr',
+      '--env.unitTesting',
+      '--env.testRunnerPort=17878',
+      '--device',
+      'Apple TV 4K',
+    ]);
+  });
+
   it('normalizes loose platform spellings from NS_PLATFORM and the CLI', () => {
     expect(normalizeNativeScriptPlatform('iOS')).toBe('ios');
     expect(normalizeNativeScriptPlatform('Android')).toBe('android');
     expect(normalizeNativeScriptPlatform('visionOS')).toBe('visionos');
     expect(normalizeNativeScriptPlatform('vision')).toBe('visionos');
+    expect(normalizeNativeScriptPlatform('tvOS')).toBe('tvos');
 
     expect(
       resolveNativeScriptPluginOptions({ platform: 'visionOS' }, '/workspace', 8)
@@ -109,7 +131,7 @@ describe('resolveNativeScriptPluginOptions', () => {
   it('rejects unsupported platforms with the supported list', () => {
     expect(() =>
       resolveNativeScriptPluginOptions({ platform: 'windows' }),
-    ).toThrow(/Supported platforms: android, ios, visionos/);
+    ).toThrow(/Supported platforms: android, ios, tvos, visionos/);
   });
 
   it('reverses the runner port over adb for Android only', () => {
