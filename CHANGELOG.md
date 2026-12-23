@@ -1,3 +1,16 @@
+## [5.0.1](https://github.com/NativeScript/nativescript-unit-test-runner/compare/v5.0.0...v5.0.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* accept messages over 1 MiB in the Foundation transport ([#105](https://github.com/NativeScript/nativescript-unit-test-runner/issues/105)) ([c85f110](https://github.com/NativeScript/nativescript-unit-test-runner/commit/c85f1102151ddd658fa7bc811a716158ba8ad21b))
+* allow for a cold native build in the default connect timeout ([#104](https://github.com/NativeScript/nativescript-unit-test-runner/issues/104)) ([d982005](https://github.com/NativeScript/nativescript-unit-test-runner/commit/d9820059ba2dfd99fefc2e49a17d696d25e8b960))
+
+
+### Features
+
+* support tvOS ([#99](https://github.com/NativeScript/nativescript-unit-test-runner/issues/99)) ([b73b064](https://github.com/NativeScript/nativescript-unit-test-runner/commit/b73b064bf8f54eaec1203a588edc8c97b892f81b))
+
 # [5.0.0](https://github.com/NativeScript/nativescript-unit-test-runner/compare/v4.0.1...v5.0.0) (2026-08-27)
 
 
