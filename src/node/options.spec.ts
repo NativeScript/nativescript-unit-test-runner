@@ -45,7 +45,21 @@ describe('resolveNativeScriptPluginOptions', () => {
     expect(options.slots).toEqual({ main: true, workers: 0 });
     expect(options.host).toBe('127.0.0.1');
     expect(options.launch).toBe(true);
-    expect(options.connectTimeout).toBe(120_000);
+  });
+
+  it('allows for a cold native build when it launches the app', () => {
+    const connectTimeout = (
+      options: Partial<Parameters<typeof resolveNativeScriptPluginOptions>[0]>,
+    ) =>
+      resolveNativeScriptPluginOptions(
+        { platform: 'ios', ...options },
+        '/workspace',
+        8,
+      ).connectTimeout;
+
+    expect(connectTimeout({})).toBe(300_000);
+    expect(connectTimeout({ launch: false })).toBe(120_000);
+    expect(connectTimeout({ connectTimeout: 5_000 })).toBe(5_000);
   });
 
   it('adds worker slots on top of the main thread', () => {
