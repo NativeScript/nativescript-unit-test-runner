@@ -11,6 +11,7 @@ interface NativeWebSocketMessage {
 interface NativeWebSocketTask {
   resume(): void;
   valueForKey(key: string): unknown;
+  setValueForKey(value: unknown, key: string): void;
 }
 
 interface NativeSession {
@@ -64,6 +65,9 @@ const CONNECTING = 0;
 const OPEN = 1;
 const CLOSED = 3;
 const NORMAL_CLOSURE = 1000;
+// NSURLSessionWebSocketTask fails the connection on messages over 1 MiB by
+// default; this matches the `ws` default the host accepts.
+const MAXIMUM_MESSAGE_SIZE = 100 * 1024 * 1024;
 
 function foundation(): FoundationGlobals {
   return globalThis as unknown as FoundationGlobals;
@@ -138,6 +142,7 @@ class FoundationWebSocket implements NativeScriptWebSocketHandle {
     this.task = this.session.webSocketTaskWithURL(
       native.NSURL.URLWithString(url),
     );
+    this.task.setValueForKey(MAXIMUM_MESSAGE_SIZE, 'maximumMessageSize');
     this.task.resume();
   }
 
