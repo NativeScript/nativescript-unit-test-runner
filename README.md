@@ -62,6 +62,7 @@ export default defineConfig({
       // mainThread: false,   // disable the UI-capable slot (workers only)
       // port: 17878,
       // launch: false,       // attach to an app you run yourself
+      // connectTimeout: 600_000, // ms to wait for the device, native build included
     }),
   ],
 });

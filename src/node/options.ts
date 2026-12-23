@@ -70,6 +70,11 @@ export interface NativeScriptPluginOptions {
    */
   adbReverse?: boolean;
   adbPath?: string;
+  /**
+   * How long to wait for the device to connect, in milliseconds. When the
+   * plugin launches the app this includes the native build. Defaults to
+   * 300000, or 120000 with `launch: false`.
+   */
   connectTimeout?: number;
   include?: string[];
 }
@@ -135,6 +140,7 @@ export function resolveNativeScriptPluginOptions(
   }
 
   const appPath = resolve(cwd, options.appPath ?? '.');
+  const launch = options.launch ?? true;
   const defaultArgs = [
     'ns',
     'run',
@@ -152,14 +158,14 @@ export function resolveNativeScriptPluginOptions(
     host: options.host ?? '127.0.0.1',
     port,
     device: options.device,
-    launch: options.launch ?? true,
+    launch,
     launchCommand: options.launchCommand ?? {
       command: 'npx',
       args: defaultArgs,
     },
     adbReverse: options.adbReverse ?? platform === 'android',
     adbPath: options.adbPath ?? 'adb',
-    connectTimeout: options.connectTimeout ?? 120_000,
+    connectTimeout: options.connectTimeout ?? (launch ? 300_000 : 120_000),
     include: options.include ?? DEFAULT_INCLUDE,
   };
 }
