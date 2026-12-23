@@ -18,6 +18,14 @@ ns test init --framework vitest
 ns test ios       # or: ns test android / ns test tvos / ns test visionos
 ```
 
+For tvOS, remove the WebSocket plugin that `ns test init` installs before
+running `ns test tvos`; it has no tvOS native library, so the Xcode build fails
+with it (see [Devices and networking](#devices-and-networking)):
+
+```bash
+npm uninstall @valor/nativescript-websockets
+```
+
 Or run Vitest directly (what editor extensions and CI use):
 
 ```bash
